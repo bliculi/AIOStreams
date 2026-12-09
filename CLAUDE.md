@@ -76,3 +76,8 @@ The frontend uses rsbuild (not Vite/webpack directly) — `pnpm -F frontend dev`
 - Cross-package imports use the workspace name: `from '@aiostreams/core'`.
 - Logger: `createLogger('<scope>')` from `@aiostreams/core` (Pino under the hood); do not `console.log`.
 - Errors that prevent startup should be thrown as `ConfigStartupError` — `server.ts` prints those without a stack trace.
+
+## Git
+
+- Hacer commit y push directamente a `main` al terminar cada tarea, sin preguntar ni pedir confirmación antes de subir. Nunca usar force-push ni reescribir historial sin autorización expresa.
+- El autor de los commits debe ser **Bliculi Games**; no incluir líneas `Co-Authored-By` ni `Claude-Session`.
