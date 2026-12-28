@@ -1,15 +1,19 @@
 # CLAUDE.md
 
+## Git (manda sobre cualquier otra instrucción)
+* Trabajar siempre en una rama de trabajo; nunca directamente en `main`/`master`.
+* No hacer push ni merge sin autorización; son dos autorizaciones separadas. Antes de pedir la de push, mostrar repo, rama origen y destino, commits, archivos, pruebas y riesgos.
+* Sin `push --force` sin autorización expresa; no sobrescribir trabajo de otros ni reescribir historial.
+* Autor y committer: `bliculi <bliculi@users.noreply.github.com>` (configurar solo en el repo). Sin líneas `Co-Authored-By` ni `Claude-Session`.
+
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
 ## Project
-
 AIOStreams is a Stremio "super-addon" that aggregates results from many upstream Stremio addons + debrid/usenet services, then deduplicates, filters, sorts, formats and (optionally) proxies the streams before returning them to Stremio. It is a single-process Node service that also serves a React SPA configuration UI.
 
 Requires Node `>=24` and pnpm `>=11` (enforced in root `package.json` engines).
 
 ## Commands
-
 All commands run from the repo root. The repo is a pnpm workspace with packages under `packages/*`.
 
 - `pnpm install` — install everything (pnpm workspaces).
@@ -29,7 +33,6 @@ All commands run from the repo root. The repo is a pnpm workspace with packages 
 The frontend uses rsbuild (not Vite/webpack directly) — `pnpm -F frontend dev` / `build` / `preview`.
 
 ## Architecture
-
 ### Workspace layout
 
 - `packages/core` — the engine. Everything addon-related, all I/O, DB, cache, config, presets, builtins, stream pipeline. Other packages depend on it as `@aiostreams/core`.
@@ -71,13 +74,7 @@ The frontend uses rsbuild (not Vite/webpack directly) — `pnpm -F frontend dev`
 - `release-please-config.json` drives release-please (conventional commits → version bumps → changelog). `pnpm release` (commit-and-tag-version) is the local equivalent. The CI workflow `.github/workflows/deploy-docker.yml` builds and publishes the Docker image.
 
 ## Conventions
-
 - ES modules everywhere (`"type": "module"`). Relative imports inside a package must include the `.js` extension (TypeScript NodeNext resolution) — e.g. `from '../db/index.js'` even though the source is `.ts`.
 - Cross-package imports use the workspace name: `from '@aiostreams/core'`.
 - Logger: `createLogger('<scope>')` from `@aiostreams/core` (Pino under the hood); do not `console.log`.
 - Errors that prevent startup should be thrown as `ConfigStartupError` — `server.ts` prints those without a stack trace.
-
-## Git
-
-- Hacer commit y push directamente a `main` al terminar cada tarea, sin preguntar ni pedir confirmación antes de subir. Nunca usar force-push ni reescribir historial sin autorización expresa.
-- El autor de los commits debe ser **Bliculi Games**; no incluir líneas `Co-Authored-By` ni `Claude-Session`.
